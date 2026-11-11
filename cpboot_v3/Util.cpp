@@ -212,7 +212,6 @@ exit:
 bool Util::getNvFd(enum cp_boot_mode mode, char *nv_path, int nv_size, int *nv_fd)
 {
 	int fd = -1;
-	int ret;
 
 	if (mode == CP_BOOT_MODE_NORMAL && nv_path[0]) {
 		fd = open(nv_path, O_RDONLY);
@@ -222,23 +221,8 @@ bool Util::getNvFd(enum cp_boot_mode mode, char *nv_path, int nv_size, int *nv_f
 				return false;
 			}
 
-			cbd_info("No NV(%s) file\n", nv_path);
-
-			if (Util::create_empty_nv(nv_path, nv_size) < 0) {
-				cbd_info("ERR! create_empty_nv(%s, %d) fail\n", nv_path, nv_size);
-
-				ret = remove(nv_path);
-				if (ret)
-					cbd_err("ERR! NV(%s) remove fail\n", nv_path);
-
-				return false;
-			}
-
-			fd = open(nv_path, O_RDONLY);
-			if (fd < 0) {
-				cbd_err("ERR! NV(%s) open fail\n", nv_path);
-				return false;
-			}
+			cbd_err("ERR! No NV(%s) file\n", nv_path);
+			return false;
 		}
 
 		cbd_info("NV(%s) opened (fd %d)\n", nv_path, fd);
