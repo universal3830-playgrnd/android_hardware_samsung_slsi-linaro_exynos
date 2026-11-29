@@ -130,6 +130,7 @@ class ExynosGraphicBufferMeta {
     static void *get_video_metadata_roiinfo(buffer_handle_t);
     static int get_pad_align(buffer_handle_t, pad_align_t *pad_align);
     static int get_video_metadata_fd(buffer_handle_t);
+    static int get_video_subview_metadata_fd(buffer_handle_t, int &fd);
     static int get_dataspace(buffer_handle_t);
     static int set_dataspace(buffer_handle_t hnd, android_dataspace_t dataspace);
     static uint64_t get_metadata_size(buffer_handle_t);

@@ -101,6 +101,10 @@ int ExynosGraphicBufferMeta::get_video_metadata_fd(buffer_handle_t hnd) {
         return -EINVAL;
 }
 
+int ExynosGraphicBufferMeta::get_video_subview_metadata_fd(buffer_handle_t, int &) {
+    return 0;
+}
+
 #ifdef GRALLOC_LEGACY_V3_HANDLE
 /* shared_metadata lives behind the gralloc3 attr_region that the vendor blobs read */
 static constexpr size_t kSharedMetadataOffset = private_handle_t::kAttrPrefix;

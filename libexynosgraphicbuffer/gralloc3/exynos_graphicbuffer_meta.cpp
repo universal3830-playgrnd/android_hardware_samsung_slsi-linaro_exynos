@@ -249,6 +249,10 @@ int ExynosGraphicBufferMeta::get_video_metadata_fd(buffer_handle_t hnd) {
     return gralloc_hnd->fds[idx];
 }
 
+int ExynosGraphicBufferMeta::get_video_subview_metadata_fd(buffer_handle_t, int &) {
+    return 0;
+}
+
 /* This function is not supported with gralloc3. return nullptr */
 void *ExynosGraphicBufferMeta::get_video_metadata_roiinfo(buffer_handle_t hnd) {
     UNUSED(hnd);
